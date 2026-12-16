@@ -1,0 +1,93 @@
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.util.ArrayList;
+
+public class World {
+  final ArrayList<Aeroport> list = new ArrayList<Aeroport>();
+
+  // Method to read the CSV file and insert each airport with "large_airport" in type into the list for aeroports named "list"
+  public World(String filePath) {
+    try{
+      BufferedReader buf = new BufferedReader(new FileReader(filePath));
+      String s = buf.readLine(); // Skip the header line
+      while (s != null) {
+        s=s.replaceAll("\"", "");
+        String fields[] = s.split(",");
+        if (fields[1].equals("large_airport")) {
+          String iata = fields[9].trim(); // get the IATA code from the 10th column (index 9)
+          String name = fields[2].trim(); // get the name from the 3rd column (index 2)
+          String country = fields[5].trim(); // get the country from the 6th column (index 5)
+          double longitude = Double.parseDouble(fields[11].trim()); // get the latitude from the 12th column (index 11)
+          double lattitude = Double.parseDouble(fields[12].trim()); // get the longitude from the 12th column (index 12)
+          Aeroport aeroport = new Aeroport(iata, name, country, lattitude, longitude);
+          this.list.add(aeroport);
+        }
+        s = buf.readLine();
+      }
+    }
+    catch (Exception e) {
+      // Show error if the code before doesn't work well
+      System.out.println("Maybe the isn't there ? (" + filePath + "), error: " + e.getMessage());
+      System.out.println(this.list.get(this.list.size()-1));
+      e.printStackTrace();
+    }
+  }
+
+  public Aeroport findByCode(String code) {
+    for (Aeroport aeroport : getAeroports()) {
+      if (aeroport.getIATA().equals(code)) {
+        return aeroport;
+      }
+    }
+    return null;
+  }
+
+  private double distance(double lat1, double lon1, double lat2, double lon2) {
+    double result = Math.sqrt(Math.pow(lat2 - lat1, 2)) + 
+      Math.sqrt(Math.pow(lon2 - lon1, 2) * Math.cos( (Math.toRadians(lat1) + Math.cos( Math.toRadians(lat2))) / 2));
+    return result;
+  }
+
+  public Aeroport findNearestAeroport(double lattitude, double longitude) {
+    double nearestDistance = Double.MAX_VALUE;
+    Aeroport nearestAeroport = getAeroports().get(0);
+    for (Aeroport aeroport : getAeroports()) {
+      double distance = distance(aeroport.getLattitude(), aeroport.getLongitude(), lattitude, longitude);
+      if (distance < nearestDistance) {
+          nearestDistance = distance;
+          nearestAeroport = aeroport;
+        }
+      }
+    return nearestAeroport;
+  }
+
+  public ArrayList<Aeroport> getAeroports() {
+    return this.list;
+  }
+
+  // public static void main(String[] args) {
+  //   // Load the "large_airport" in the list of aeroports from the CSV file and print them
+  //   World world = new World("./data/airport.csv");
+
+  //   Aeroport nearest_aeroport = world.findNearestAeroport(48.866,  2.316); // Paris coordinates
+  //   System.out.println("Nearest airport to Paris: " + nearest_aeroport);
+  //   Aeroport aeroport = world.findByCode("CDG");
+  //   if (aeroport != null) {
+  //     System.out.println("Airport with IATA code CDG: " + aeroport);
+  //   } else {
+  //     System.out.println("Airport with IATA code CDG not found.");
+  //   }
+  // }
+  public static void main(String[] args){
+    World w = new World ("./data/airport.csv");
+    System.out.println("Found "+w.getAeroports().size()+" airports.");
+    Aeroport paris = w.findNearestAeroport(2.316,48.866);
+    Aeroport cdg = w.findByCode("CDG");
+    double distance = w.distance(2.316,48.866,paris.getLongitude(),paris.getLattitude());
+    System.out.println(paris);
+    System.out.println(distance);
+    double distanceCDG = w.distance(2.316,48.866,cdg.getLongitude(),cdg.getLattitude());
+    System.out.println(cdg);
+    System.out.println(distanceCDG);
+  }
+}
