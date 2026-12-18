@@ -1,10 +1,10 @@
 import javafx.application.Application;
-import javafx.scene.Group;
+import javafx.scene.AmbientLight;
 import javafx.scene.PerspectiveCamera;
 import javafx.scene.Scene;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
-import javafx.scene.transform.Transform;
+import javafx.scene.paint.Color;
 import javafx.scene.transform.Translate;
 import javafx.stage.Stage;
 
@@ -14,13 +14,14 @@ public class Interface extends Application{
   public void start(Stage primaryStage) throws Exception{
     primaryStage.setTitle("Hello world");
     Earth earth = new Earth();
-    Pane pane = new Pane(earth);
-    Scene theScene = new Scene(pane, 800, 600,true);
+    Pane pane = new Pane(earth, new AmbientLight(Color.WHITE));
+    Scene theScene = new Scene(pane, 600, 400,true);
     primaryStage.setScene(theScene);
     
     primaryStage.show();
+
     PerspectiveCamera camera = new PerspectiveCamera(true);
-    camera.setTranslateZ(-1000);
+    camera.setTranslateZ(-1500);
     camera.setNearClip(0.1);
     camera.setFarClip(2000.0);
     camera.setFieldOfView(35);
