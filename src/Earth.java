@@ -30,7 +30,7 @@ public class Earth extends Group{
   AnimationTimer animationTimer = new AnimationTimer() {
     @Override
     public void handle(long time) {
-      ry.setAngle(ry.getAngle()+0.364);
+      ry.setAngle(ry.getAngle() +0.2);//+0.364);
     }
   };
 }

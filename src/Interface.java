@@ -1,8 +1,10 @@
 import javafx.application.Application;
+import javafx.geometry.Point2D;
+import javafx.geometry.Point3D;
 import javafx.scene.AmbientLight;
 import javafx.scene.PerspectiveCamera;
 import javafx.scene.Scene;
-import javafx.scene.input.MouseEvent;
+import javafx.scene.input.*;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.transform.Translate;
@@ -15,7 +17,8 @@ public class Interface extends Application{
     primaryStage.setTitle("Hello world");
     Earth earth = new Earth();
     Pane pane = new Pane(earth, new AmbientLight(Color.WHITE));
-    Scene theScene = new Scene(pane, 600, 400,true);
+    Scene theScene = new Scene(pane, 1920, 1080,false);
+    World world = new World ("./data/airport.csv");
     primaryStage.setScene(theScene);
     
     primaryStage.show();
@@ -32,8 +35,18 @@ public class Interface extends Application{
         System.out.println("Clicked on : (" + event.getSceneX()+ ", "+ event.getSceneY()+")");
       }
       if (event.getEventType() == MouseEvent.MOUSE_DRAGGED) {
-        camera.getTransforms().add(new Translate(0,0,event.getY()*0.1));
-        System.out.println(event.getY());
+        camera.getTransforms().add(new Translate(0,0,event.getY() * 0.1));
+      }
+      if (event.getButton() == MouseButton.SECONDARY && event.getEventType() == MouseEvent.MOUSE_CLICKED) {
+        PickResult pickResult = event.getPickResult();
+        if (pickResult.getIntersectedNode() != null) {
+          Point2D p = pickResult.getIntersectedTexCoord();
+
+          double lat = 180 * (0.5 - p.getY());
+          double lon = 360 * (p.getX() - 0.5);
+          Aeroport nearest = world.findNearestAeroport(lat, lon);
+          System.out.println(nearest);
+        }
       }
     });
   }
