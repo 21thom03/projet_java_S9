@@ -42,10 +42,15 @@ public class World {
     return null;
   }
 
+  // private double distance(double lat1, double lon1, double lat2, double lon2) {
+  //   double result = Math.sqrt(Math.pow(lat2 - lat1, 2)) + 
+  //     Math.sqrt(Math.pow(lon2 - lon1, 2) * Math.cos( (Math.toRadians(lat1) + Math.cos( Math.toRadians(lat2))) / 2));
+  //   return result;
+  // }
   private double distance(double lat1, double lon1, double lat2, double lon2) {
-    double result = Math.sqrt(Math.pow(lat2 - lat1, 2)) + 
-      Math.sqrt(Math.pow(lon2 - lon1, 2) * Math.cos( (Math.toRadians(lat1) + Math.cos( Math.toRadians(lat2))) / 2));
-    return result;
+    double dLat = lat2 - lat1;
+    double dLon = (lon2 - lon1) * Math.cos(Math.toRadians((lat1 + lat2) / 2));
+    return dLat * dLat + dLon * dLon;
   }
 
   public Aeroport findNearestAeroport(double lattitude, double longitude) {
@@ -78,16 +83,17 @@ public class World {
   //     System.out.println("Airport with IATA code CDG not found.");
   //   }
   // }
+
   public static void main(String[] args){
-    World w = new World ("./data/airport.csv");
-    System.out.println("Found "+w.getAeroports().size()+" airports.");
-    Aeroport paris = w.findNearestAeroport(2.316,48.866);
+    World w = new World("./data/airport.csv");
+    System.out.println("Found " + w.getAeroports().size() + " airports.");
+
+    Aeroport paris = w.findNearestAeroport(48.866, 2.316);      // lat, lon
     Aeroport cdg = w.findByCode("CDG");
-    double distance = w.distance(2.316,48.866,paris.getLongitude(),paris.getLattitude());
+
     System.out.println(paris);
-    System.out.println(distance);
-    double distanceCDG = w.distance(2.316,48.866,cdg.getLongitude(),cdg.getLattitude());
+    System.out.println(w.distance(48.866, 2.316, paris.getLattitude(), paris.getLongitude()));
     System.out.println(cdg);
-    System.out.println(distanceCDG);
+    System.out.println(w.distance(48.866, 2.316, cdg.getLattitude(), cdg.getLongitude()));
   }
 }

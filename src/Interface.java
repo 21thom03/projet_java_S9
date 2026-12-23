@@ -46,6 +46,7 @@ public class Interface extends Application{
           double lon = 360 * (p.getX() - 0.5);
           Aeroport nearest = world.findNearestAeroport(lat, lon);
           System.out.println(nearest);
+          earth.displayRedSphere(nearest);
         }
       }
     });
