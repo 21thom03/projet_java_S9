@@ -1,5 +1,6 @@
-import java.util.ArrayList;
+// Auteur : Thomas et Hugo, github : https://github.com/21thom03/projet_java_S9.git
 
+import java.util.ArrayList;
 import javafx.animation.AnimationTimer;
 import javafx.scene.Group;
 import javafx.scene.image.Image;

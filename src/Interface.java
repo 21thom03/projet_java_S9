@@ -1,3 +1,5 @@
+// Auteur : Thomas et Hugo, github : https://github.com/21thom03/projet_java_S9.git
+
 import javafx.application.Application;
 import javafx.geometry.Point2D;
 import javafx.geometry.Point3D;
