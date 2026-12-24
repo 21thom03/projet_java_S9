@@ -35,31 +35,31 @@ public class World {
     }
   }
 
+  // Methode pour trouver un aeroport a partir de sont code IATA
   public Aeroport findByCode(String code) {
-    for (Aeroport aeroport : getAeroports()) {
+    for (Aeroport aeroport : getAeroports()) { //tester tous les aeroport pour savoir si leur code concorde
       if (aeroport.getIATA().equals(code)) {
-        return aeroport;
+        return aeroport; // si le code est le meme que celui chercher on sort de la fonction et renvoie l'aeroport souhaité
       }
     }
     return null;
   }
 
-  // private double distance(double lat1, double lon1, double lat2, double lon2) {
-  //   double result = Math.sqrt(Math.pow(lat2 - lat1, 2)) + 
-  //     Math.sqrt(Math.pow(lon2 - lon1, 2) * Math.cos( (Math.toRadians(lat1) + Math.cos( Math.toRadians(lat2))) / 2));
-  //   return result;
-  // }
+  // Methode pour connaitre la distance entre deux positions, retourne la différence
   private double distance(double lat1, double lon1, double lat2, double lon2) {
-    double dLat = lat2 - lat1;
-    double dLon = (lon2 - lon1) * Math.cos(Math.toRadians((lat1 + lat2) / 2));
-    return dLat * dLat + dLon * dLon;
+    double result = Math.sqrt(Math.pow(lat2 - lat1, 2)) + 
+      Math.sqrt(Math.pow(lon2 - lon1, 2) * Math.cos( (Math.toRadians(lat1) + Math.cos( Math.toRadians(lat2))) / 2));
+    return result;
   }
 
+  // Methode pour connaitre l'aeroport le plus proche de la position demandé, retourne l'aeroport le plus proche
   public Aeroport findNearestAeroport(double lattitude, double longitude) {
-    double nearestDistance = Double.MAX_VALUE;
-    Aeroport nearestAeroport = getAeroports().get(0);
+    double nearestDistance = Double.MAX_VALUE; // Assigne a la distance la plus proche une valeur haute
+                                            // pour qu'elle soit remplacer par la distance la plus proche par la suite
+    Aeroport nearestAeroport = null;
     for (Aeroport aeroport : getAeroports()) {
-      double distance = distance(aeroport.getLattitude(), aeroport.getLongitude(), lattitude, longitude);
+      double distance = distance(aeroport.getLattitude(), aeroport.getLongitude(), lattitude, longitude); //recupere la distance qui sépare l'aeroport
+      // avec lequel on test de la position entré en parametre de la methode
       if (distance < nearestDistance) {
           nearestDistance = distance;
           nearestAeroport = aeroport;
@@ -68,10 +68,12 @@ public class World {
     return nearestAeroport;
   }
 
+  // Methode pour récupéré un Aeroport
   public ArrayList<Aeroport> getAeroports() {
     return this.list;
   }
 
+  // Methode Main de test
   // public static void main(String[] args) {
   //   // Load the "large_airport" in the list of aeroports from the CSV file and print them
   //   World world = new World("./data/airport.csv");
